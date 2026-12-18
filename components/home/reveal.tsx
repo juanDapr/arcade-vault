@@ -4,11 +4,12 @@ import { useEffect, useRef } from "react";
 
 interface RevealProps {
   className?: string;
+  ariaHidden?: boolean;
   children: React.ReactNode;
 }
 
 // Sección que aparece al entrar en pantalla: añade la clase `in` una sola vez.
-export default function Reveal({ className = "", children }: RevealProps) {
+export default function Reveal({ className = "", ariaHidden, children }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -32,7 +33,11 @@ export default function Reveal({ className = "", children }: RevealProps) {
   }, []);
 
   return (
-    <section ref={ref} className={"reveal " + className}>
+    <section
+      ref={ref}
+      className={"reveal " + className}
+      aria-hidden={ariaHidden ? true : undefined}
+    >
       {children}
     </section>
   );
