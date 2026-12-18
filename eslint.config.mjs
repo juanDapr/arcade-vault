@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Prototipos del diseño (React UMD + Babel), no son código de la app.
+    "references/**",
   ]),
 ]);
 
