@@ -13,13 +13,11 @@ import type {
   AsteroidsHandle,
   AsteroidsSnapshot,
 } from "@/lib/games/asteroids/types";
+import { REAL_GAME_IDS } from "@/lib/data";
 import { getBestScore, saveScore, subscribeScores } from "@/lib/scores";
 
 const LIVES = 3;
 const POINTS_PER_LEVEL = 2500;
-
-// Juegos con motor real. Los demás siguen con la simulación de puntaje.
-const REAL_GAMES: ReadonlySet<string> = new Set(["rocas"]);
 
 export default function GamePlayer({
   gameId,
@@ -28,7 +26,7 @@ export default function GamePlayer({
   gameId: string;
   gameTitle: string;
 }) {
-  const isReal = REAL_GAMES.has(gameId);
+  const isReal = REAL_GAME_IDS.has(gameId);
   const gameRef = useRef<AsteroidsHandle>(null);
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(LIVES);

@@ -42,6 +42,34 @@ export function loadScores(gameId: string): ScoreEntry[] {
   }
 }
 
+/** Lista vacía compartida: snapshot del servidor y valor sin datos. */
+export const EMPTY_SCORES: readonly ScoreEntry[] = [];
+
+const snapshotCache = new Map<
+  string,
+  { raw: string | null; entries: readonly ScoreEntry[] }
+>();
+
+/**
+ * Top local de un juego para useSyncExternalStore. Devuelve la misma referencia
+ * mientras el valor crudo de localStorage no cambie (loadScores crea un arreglo
+ * nuevo en cada llamada, y eso provocaría un bucle de renders).
+ */
+export function getScoresSnapshot(gameId: string): readonly ScoreEntry[] {
+  let raw: string | null;
+  try {
+    raw = window.localStorage.getItem(scoresKey(gameId));
+  } catch {
+    raw = null;
+  }
+  const cached = snapshotCache.get(gameId);
+  if (cached && cached.raw === raw) return cached.entries;
+  const loaded = loadScores(gameId);
+  const entries = loaded.length > 0 ? loaded : EMPTY_SCORES;
+  snapshotCache.set(gameId, { raw, entries });
+  return entries;
+}
+
 // Avisa a los componentes suscritos (misma pestaña) de que cambió algún top.
 const listeners = new Set<() => void>();
 
