@@ -1,6 +1,6 @@
 # SPEC 04 — Juego Asteroides jugable en `/juegos/rocas/jugar`
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-30
 > **Objetivo:** Portar el juego de `references/started_games/02-asteroids/` a TypeScript y montarlo como el juego real de la entrada `rocas`, con el HUD, la pausa y el modal de fin de partida de la plataforma y un top 5 local en `localStorage`.
